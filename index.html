@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>103班 幹部線上選舉與滿意度評分系統</title>
-    <!-- 引入 Tailwind CSS -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts Noto Sans TC & Inter -->
+    <!-- Google Fonts: Noto Sans TC & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
         body {
@@ -48,30 +48,14 @@
             color: #4A4A48;
             -webkit-tap-highlight-color: transparent;
         }
-        /* 星等互動動畫 */
+        html {
+            scroll-behavior: smooth;
+        }
         .star-btn {
             transition: transform 0.15s ease, color 0.15s ease;
         }
         .star-btn:hover {
             transform: scale(1.18);
-        }
-        /* 平滑捲動與細緻捲軸 */
-        html {
-            scroll-behavior: smooth;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F4F1EA;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CFCAC0;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #B5AFA2;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
@@ -82,10 +66,10 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-morandi-blue/20 selection:text-morandi-text">
+<body class="min-h-screen flex flex-col font-sans antialiased">
 
     <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-30 bg-morandi-card/90 backdrop-blur-md border-b border-morandi-border shadow-sm">
+    <header class="sticky top-0 z-30 bg-morandi-card/95 backdrop-blur-md border-b border-morandi-border shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-morandi-blue text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">
@@ -93,35 +77,33 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-lg font-bold text-morandi-text truncate">103班 幹部線上選舉與滿意度評分</h1>
-                    <p id="header-sync-status" class="text-[11px] text-morandi-muted truncate">系統就緒・資料將同步紀錄</p>
+                    <p id="header-sync-status" class="text-[11px] text-morandi-muted truncate">系統就緒</p>
                 </div>
             </div>
-            <button id="btn-open-teacher" onclick="openTeacherEntry()" class="px-3.5 py-2 rounded-xl bg-morandi-oat hover:bg-morandi-blue hover:text-white text-morandi-text text-xs sm:text-sm font-semibold border border-morandi-border transition-all flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-open-teacher" onclick="openTeacherAuthModal()" class="px-3.5 py-2 rounded-xl bg-morandi-oat hover:bg-morandi-blue hover:text-white text-morandi-text text-xs sm:text-sm font-semibold border border-morandi-border transition-all flex items-center gap-1.5 shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                 </svg>
                 <span>教師開票與管理</span>
             </button>
         </div>
     </header>
 
-    <!-- 投票進度固定列（僅在投票頁面顯示） -->
+    <!-- 投票進度固定列（僅在投票畫面顯示） -->
     <div id="ballot-progress-bar" class="hidden sticky top-16 z-20 bg-morandi-card/95 backdrop-blur-md border-b border-morandi-border shadow-sm">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-xl bg-morandi-sageLight text-morandi-text text-xs font-bold border border-morandi-sage/30">
-                        投票人：<span id="current-voter-label">-</span>
-                    </span>
-                </div>
-                <div class="flex items-center gap-2.5 flex-wrap">
-                    <span id="ballot-abstain-badge" class="px-2.5 py-1 rounded-xl bg-morandi-oat text-morandi-text text-xs font-bold border border-morandi-border transition-colors">
+                <span class="px-2.5 py-1 rounded-xl bg-morandi-sageLight text-morandi-text text-xs font-bold border border-morandi-sage/30">
+                    投票人：<span id="current-voter-label">-</span>
+                </span>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="ballot-abstain-badge" class="px-2.5 py-1 rounded-xl bg-morandi-oat text-morandi-text text-xs font-bold border border-morandi-border">
                         已使用棄權額度：<strong id="ballot-abstain-count" class="text-morandi-roseDark">0</strong> / 1
                     </span>
                     <span class="text-xs sm:text-sm font-bold text-morandi-muted">
-                        已完成 <strong id="ballot-done-count" class="text-morandi-blue text-sm sm:text-base">0</strong> / 18 項
+                        已完成 <strong id="ballot-done-count" class="text-morandi-blue">0</strong> / 18 項
                     </span>
-                    <button onclick="confirmCancelVote()" class="text-xs font-bold text-morandi-muted hover:text-morandi-roseDark px-2 py-1 rounded-lg hover:bg-morandi-roseLight transition-colors">
+                    <button type="button" onclick="confirmReturnHome()" class="text-xs font-bold text-morandi-muted hover:text-morandi-roseDark px-2 py-1 rounded-lg hover:bg-morandi-roseLight transition-colors">
                         返回首頁
                     </button>
                 </div>
@@ -135,52 +117,45 @@
     <!-- 主內容區 -->
     <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        <!-- 視圖一：首頁（投票須知與個人資料選取） -->
+        <!-- 視圖一：首頁 -->
         <section id="view-intro" class="max-w-2xl mx-auto animate-fade-in">
             <div class="bg-morandi-card rounded-3xl p-6 sm:p-8 border border-morandi-border shadow-soft space-y-6">
                 <div class="text-center space-y-2">
                     <span class="inline-block px-3 py-1 rounded-full bg-morandi-sageLight text-morandi-text text-xs font-bold tracking-wide">
-                        103 班級幹部改選與回饋
+                        103 班級幹部改選與表現回饋
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-morandi-text">歡迎參與幹部線上選舉</h2>
-                    <p class="text-sm text-morandi-muted">請先閱讀投票須知並選取您的座號姓名，投票結果將於全班完成後由老師統一開票。</p>
+                    <p class="text-sm text-morandi-muted">請詳閱投票須知並選取您的座號姓名，投票結果由老師統一開票公布。</p>
                 </div>
 
-                <!-- 投票須知卡片 -->
+                <!-- 投票須知 -->
                 <div class="bg-morandi-roseLight/70 rounded-2xl p-5 border border-morandi-rose/40 space-y-3">
                     <div class="flex items-center gap-2 text-morandi-roseDark font-bold text-base">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
                         <span>投票須知（請務必詳閱）</span>
                     </div>
-                    <ul class="space-y-2.5 text-sm sm:text-base text-morandi-text leading-relaxed">
+                    <ul class="space-y-2 text-sm sm:text-base text-morandi-text leading-relaxed">
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-morandi-rose text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                            <span><strong>禁止亂投票</strong>，請根據各幹部的工作內容認真選出合適人選。</span>
+                            <span><strong>禁止亂投票</strong>，請根據各幹部工作內容認真選出合適人選。</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-morandi-rose text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                            <span><strong>遵守選舉規範，每人限投一次</strong>，系統將記錄已投票座號以防止重複投票。</span>
+                            <span><strong>每人最多只能棄權 1 項</strong>，棄權過多之職位將由老師直接指派或抽籤。</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-morandi-rose text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                            <span><strong>每人最多只能棄權 1 項</strong>，棄權過多之職位將由老師直接指派或抽籤，請珍惜自己的投票權。</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-morandi-rose text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-                            <span>開票結果於全班投完後由老師統一解鎖公布，<strong>老師具有最終修改與解釋權</strong>。</span>
+                            <span>系統會記錄已投票座號以防止重複投票，<strong>老師具有最終修改與解釋權</strong>。</span>
                         </li>
                     </ul>
                 </div>
 
-                <!-- 勾選同意須知 -->
+                <!-- 同意須知 -->
                 <label class="flex items-start gap-3 p-4 rounded-2xl bg-white border-2 border-morandi-border hover:border-morandi-blue/60 cursor-pointer transition-colors">
                     <input type="checkbox" id="agree-rules" class="mt-0.5 w-5 h-5 accent-morandi-blue rounded shrink-0">
                     <span class="text-sm sm:text-base font-medium text-morandi-text">我已詳細閱讀上述投票須知，並同意遵守班級選舉規範。</span>
                 </label>
 
-                <!-- 個人資料選取（28人名單下拉選單） -->
+                <!-- 選擇投票人 -->
                 <div class="space-y-2">
                     <label for="voter-select" class="block text-sm font-bold text-morandi-text">
                         請選擇您的座號與姓名 <span class="text-morandi-roseDark">*</span>
@@ -191,29 +166,23 @@
                     <p id="voter-error-hint" class="hidden text-xs font-bold text-morandi-roseDark pl-1"></p>
                 </div>
 
-                <!-- 開始投票按鈕 -->
-                <button onclick="startVoting()" class="w-full py-4 rounded-2xl bg-morandi-blue hover:bg-morandi-blueDark text-white font-bold text-base shadow-sm hover:shadow transition-all active:scale-[0.99]">
+                <button type="button" onclick="startVoting()" class="w-full py-4 rounded-2xl bg-morandi-blue hover:bg-morandi-blueDark text-white font-bold text-base shadow-sm transition-all active:scale-[0.99]">
                     開始投票與幹部評分 →
                 </button>
             </div>
         </section>
 
-        <!-- 視圖二：學生投票與現任幹部評分區 -->
+        <!-- 視圖二：學生投票區 -->
         <section id="view-ballot" class="hidden max-w-3xl mx-auto space-y-5 animate-fade-in">
-            <div class="bg-morandi-card rounded-2xl p-4 border border-morandi-border text-sm text-morandi-muted flex items-start gap-2.5">
-                <svg class="w-5 h-5 text-morandi-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                </svg>
-                <span>請依序完成 <strong>18 項幹部</strong>的新任人選投票（每人最多只能棄權 1 項）。有現任幹部的職位歡迎給予 <strong>1～5 星表現評分</strong>與匿名悄悄話（選填）。</span>
+            <div class="bg-morandi-card rounded-2xl p-4 border border-morandi-border text-sm text-morandi-muted">
+                請依序完成 <strong>18 項幹部</strong>的新任人選投票（每人最多棄權 1 項）。有現任幹部的職位歡迎給予 <strong>1～5 星表現評分</strong>與匿名悄悄話（選填）。
             </div>
 
-            <!-- 18 張職位卡片容器 -->
             <div id="positions-container" class="space-y-5"></div>
 
-            <!-- 送出按鈕區 -->
             <div class="bg-morandi-card rounded-3xl p-6 border border-morandi-border shadow-soft text-center space-y-3">
                 <p id="submit-summary-hint" class="text-sm text-morandi-muted font-medium">請確認 18 項職位皆已完成作答。</p>
-                <button onclick="openSubmitModal()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-morandi-sage hover:bg-[#7A9081] text-white font-bold text-base shadow-sm transition-all active:scale-[0.99]">
+                <button type="button" onclick="openSubmitConfirmModal()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-morandi-sage hover:bg-[#7A9081] text-white font-bold text-base shadow-sm transition-all active:scale-[0.99]">
                     確認並送出我的選票
                 </button>
             </div>
@@ -231,59 +200,54 @@
                     <h2 class="text-2xl font-bold text-morandi-text">感謝您的投票！</h2>
                     <p id="complete-status-text" class="text-sm text-morandi-muted leading-relaxed">您的選票與幹部回饋已成功送出。</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-morandi-oat/60 text-xs text-morandi-muted">
-                    開票結果目前鎖定中，將於全班完成後由老師統一開票公布。
-                </div>
-                <button onclick="goHome()" class="px-8 py-3 rounded-2xl bg-morandi-blue hover:bg-morandi-blueDark text-white font-bold text-sm transition-colors">
+                <button type="button" onclick="goHome()" class="px-8 py-3 rounded-2xl bg-morandi-blue hover:bg-morandi-blueDark text-white font-bold text-sm transition-colors">
                     返回首頁
                 </button>
             </div>
         </section>
 
-        <!-- 視圖四：教師開票與管理後台 -->
+        <!-- 視圖四：教師開票與統計後台 -->
         <section id="view-teacher" class="hidden space-y-6 animate-fade-in">
-            <!-- 後台頂部標題列 -->
+            <!-- 後台頂部列 -->
             <div class="flex flex-wrap items-center justify-between gap-3 bg-morandi-card rounded-3xl p-5 sm:p-6 border border-morandi-border shadow-card">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-bold text-morandi-text">教師開票與統計後台</h2>
-                    <p id="teacher-data-source" class="text-xs text-morandi-muted mt-1">目前顯示本機快取資料・可設定並同步 Google 試算表</p>
+                    <p id="teacher-data-source" class="text-xs text-morandi-muted mt-1">目前顯示本機快取資料</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="syncFromGAS()" id="btn-sync-gas" class="px-4 py-2.5 rounded-xl bg-morandi-blue hover:bg-morandi-blueDark text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 shadow-sm">
-                        <span id="sync-icon">🔄</span>
-                        <span>從試算表同步最新結果</span>
+                    <button type="button" onclick="syncFromGAS()" id="btn-sync-gas" class="px-4 py-2.5 rounded-xl bg-morandi-blue hover:bg-morandi-blueDark text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+                        <span>🔄 從試算表同步最新結果</span>
                     </button>
-                    <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-morandi-sage hover:bg-[#7A9081] text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 shadow-sm">
-                        <span>📥 匯出開票結果 CSV</span>
+                    <button type="button" onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-morandi-sage hover:bg-[#7A9081] text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
+                        匯出開票結果 CSV
                     </button>
-                    <button onclick="confirmClearLocal()" class="px-3.5 py-2.5 rounded-xl bg-morandi-roseLight hover:bg-morandi-rose hover:text-white text-morandi-roseDark text-xs sm:text-sm font-bold border border-morandi-rose/40 transition-colors">
-                        清空本機快取
+                    <button type="button" onclick="confirmClearLocal()" class="px-3.5 py-2.5 rounded-xl bg-morandi-roseLight hover:bg-morandi-rose hover:text-white text-morandi-roseDark text-xs sm:text-sm font-bold border border-morandi-rose/40 transition-colors">
+                        清除本機快取
                     </button>
-                    <button onclick="goHome()" class="px-3.5 py-2.5 rounded-xl bg-morandi-oat hover:bg-morandi-border text-morandi-text text-xs sm:text-sm font-bold transition-colors">
+                    <button type="button" onclick="goHome()" class="px-3.5 py-2.5 rounded-xl bg-morandi-oat hover:bg-morandi-border text-morandi-text text-xs sm:text-sm font-bold transition-colors">
                         返回首頁
                     </button>
                 </div>
             </div>
 
-            <!-- Google 試算表 Apps Script 網址設定卡 -->
+            <!-- Google 試算表網址設定 -->
             <div class="bg-morandi-card rounded-3xl p-5 border border-morandi-border shadow-card space-y-3">
                 <div class="flex items-center justify-between flex-wrap gap-2">
                     <label for="gas-url-input" class="text-sm font-bold text-morandi-text flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full" id="gas-status-dot"></span>
-                        <span>Google 試算表 Apps Script 網址設定</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-morandi-rose" id="gas-status-dot"></span>
+                        <span>Google 試算表網址設定</span>
                     </label>
                     <span id="gas-url-status-text" class="text-xs font-medium text-morandi-muted">尚未設定網址</span>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="url" id="gas-url-input" placeholder="請貼上 https://script.google.com/macros/s/.../exec" class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-morandi-border text-sm text-morandi-text focus:outline-none focus:border-morandi-blue">
-                    <button onclick="saveGasUrl()" class="px-5 py-2.5 rounded-xl bg-morandi-text hover:bg-black text-white text-sm font-bold transition-colors shrink-0">
+                    <input type="url" id="gas-url-input" placeholder="請貼上 Google Apps Script 部署網址" class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-morandi-border text-sm text-morandi-text focus:outline-none focus:border-morandi-blue">
+                    <button type="button" onclick="saveGasUrl()" class="px-5 py-2.5 rounded-xl bg-morandi-text hover:bg-black text-white text-sm font-bold transition-colors shrink-0">
                         儲存網址
                     </button>
                 </div>
-                <p class="text-[11px] text-morandi-muted">亦可在發給學生的網址後方加上 <code class="px-1.5 py-0.5 rounded bg-morandi-oat text-morandi-text">?api=您的AppsScript網址</code> 讓學生裝置自動帶入雲端連結。</p>
             </div>
 
-            <!-- 投票進度與已/未投票名單摘要 -->
+            <!-- 投票進度與已/未投票名單 -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="bg-morandi-card rounded-3xl p-5 border border-morandi-border shadow-card flex flex-col justify-center">
                     <span class="text-xs font-bold text-morandi-muted">全班投票進度</span>
@@ -311,47 +275,35 @@
                 </div>
             </div>
 
-            <!-- 18 項職位開票統計表 -->
-            <div class="bg-morandi-card rounded-3xl border border-morandi-border shadow-card overflow-hidden">
-                <div class="px-5 py-4 border-b border-morandi-border flex flex-wrap items-center justify-between gap-2 bg-white/50">
-                    <h3 class="text-base font-bold text-morandi-text">各職位開票統計、現任評分與最終確定名單</h3>
-                    <span class="text-xs text-morandi-muted">老師可直接於右側編輯最終當選人，修改會自動儲存於本機</span>
+            <!-- 18 項職位開票結果與回饋卡片列表 -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-lg font-bold text-morandi-text">各職位開票結果與現任幹部回饋</h3>
+                    <span class="text-xs text-morandi-muted">可直接複製評價與悄悄話給各幹部</span>
                 </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[820px]">
-                        <thead>
-                            <tr class="bg-morandi-oat/60 text-xs font-bold text-morandi-muted border-b border-morandi-border">
-                                <th class="py-3 px-4 w-36">幹部職位</th>
-                                <th class="py-3 px-4 w-44">現任幹部 / 平均評分</th>
-                                <th class="py-3 px-4">得票統計明細（有效票 / 棄權票）</th>
-                                <th class="py-3 px-4 w-56">老師最終確定名單</th>
-                            </tr>
-                        </thead>
-                        <tbody id="teacher-results-tbody" class="divide-y divide-morandi-border text-sm"></tbody>
-                    </table>
-                </div>
+                <div id="teacher-results-cards" class="grid grid-cols-1 gap-4"></div>
             </div>
         </section>
     </main>
 
     <!-- 頁尾 -->
     <footer class="py-6 text-center text-xs text-morandi-muted">
-        103班 班級幹部線上選舉與滿意度評分系統
+        103班 幹部線上選舉與滿意度評分系統
     </footer>
 
-    <!-- 彈窗：教師密碼驗證（嚴禁出現任何關於 103 的提示文字） -->
+    <!-- 彈窗：教師密碼驗證（嚴禁出現任何密碼數字提示） -->
     <div id="modal-teacher-auth" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-morandi-card rounded-3xl p-6 w-full max-w-sm border border-morandi-border shadow-xl space-y-4 animate-fade-in">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-bold text-morandi-text">教師身分驗證</h3>
-                <button onclick="closeModal('modal-teacher-auth')" class="w-8 h-8 rounded-full hover:bg-morandi-oat flex items-center justify-center text-morandi-muted">✕</button>
+                <button type="button" onclick="closeModal('modal-teacher-auth')" class="w-8 h-8 rounded-full hover:bg-morandi-oat flex items-center justify-center text-morandi-muted">✕</button>
             </div>
-            <p class="text-sm text-morandi-muted">請輸入教師管理密碼以檢視開票統計與管理設定。</p>
-            <input type="password" id="teacher-pwd-input" placeholder="請輸入管理密碼" onkeydown="if(event.key==='Enter') verifyTeacherPwd()" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-morandi-border text-morandi-text focus:outline-none focus:border-morandi-blue">
+            <p class="text-sm text-morandi-muted">請輸入管理密碼以進入開票與統計後台。</p>
+            <input type="password" id="teacher-pwd-input" placeholder="請輸入管理密碼" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyTeacherPwd();}" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-morandi-border text-morandi-text focus:outline-none focus:border-morandi-blue">
             <p id="teacher-pwd-error" class="hidden text-xs font-bold text-morandi-roseDark"></p>
             <div class="flex gap-2.5 pt-1">
-                <button onclick="closeModal('modal-teacher-auth')" class="flex-1 py-3 rounded-2xl bg-morandi-oat text-morandi-text font-bold text-sm hover:bg-morandi-border transition-colors">取消</button>
-                <button onclick="verifyTeacherPwd()" class="flex-1 py-3 rounded-2xl bg-morandi-blue text-white font-bold text-sm hover:bg-morandi-blueDark transition-colors">解鎖進入</button>
+                <button type="button" onclick="closeModal('modal-teacher-auth')" class="flex-1 py-3 rounded-2xl bg-morandi-oat text-morandi-text font-bold text-sm hover:bg-morandi-border transition-colors">取消</button>
+                <button type="button" onclick="verifyTeacherPwd()" class="flex-1 py-3 rounded-2xl bg-morandi-blue text-white font-bold text-sm hover:bg-morandi-blueDark transition-colors">解鎖進入</button>
             </div>
         </div>
     </div>
@@ -361,33 +313,42 @@
         <div class="bg-morandi-card rounded-3xl p-6 w-full max-w-sm border border-morandi-border shadow-xl space-y-4 animate-fade-in">
             <h3 class="text-lg font-bold text-morandi-text">確認送出選票？</h3>
             <p class="text-sm text-morandi-muted leading-relaxed">
-                您即將以 <strong id="confirm-voter-text" class="text-morandi-text"></strong> 的身分送出全部 18 項幹部選票。送出後無法自行修改，請確認是否送出？
+                您即將以 <strong id="confirm-voter-text" class="text-morandi-text"></strong> 的身分送出全部 18 項幹部選票。送出後無法自行修改，確定要送出嗎？
             </p>
             <div class="flex gap-2.5 pt-1">
-                <button onclick="closeModal('modal-submit-confirm')" class="flex-1 py-3 rounded-2xl bg-morandi-oat text-morandi-text font-bold text-sm hover:bg-morandi-border transition-colors">再檢查一下</button>
-                <button id="btn-final-submit" onclick="finalSubmitBallot()" class="flex-1 py-3 rounded-2xl bg-morandi-sage text-white font-bold text-sm hover:bg-[#7A9081] transition-colors">確定送出</button>
+                <button type="button" onclick="closeModal('modal-submit-confirm')" class="flex-1 py-3 rounded-2xl bg-morandi-oat text-morandi-text font-bold text-sm hover:bg-morandi-border transition-colors">再檢查一下</button>
+                <button type="button" id="btn-final-submit" onclick="finalSubmitBallot()" class="flex-1 py-3 rounded-2xl bg-morandi-sage text-white font-bold text-sm hover:bg-[#7A9081] transition-colors">確定送出</button>
             </div>
         </div>
     </div>
 
-    <!-- 彈窗：通用確認視窗（替代 confirm） -->
+    <!-- 彈窗：通用確認視窗 -->
     <div id="modal-generic-confirm" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-morandi-card rounded-3xl p-6 w-full max-w-sm border border-morandi-border shadow-xl space-y-4 animate-fade-in">
             <h3 id="generic-confirm-title" class="text-lg font-bold text-morandi-text">確認操作</h3>
             <p id="generic-confirm-msg" class="text-sm text-morandi-muted leading-relaxed"></p>
             <div class="flex gap-2.5 pt-1">
-                <button onclick="closeModal('modal-generic-confirm')" class="flex-1 py-3 rounded-2xl bg-morandi-oat text-morandi-text font-bold text-sm hover:bg-morandi-border transition-colors">取消</button>
-                <button id="generic-confirm-yes" class="flex-1 py-3 rounded-2xl bg-morandi-roseDark text-white font-bold text-sm hover:opacity-90 transition-colors">確定</button>
+                <button type="button" onclick="closeModal('modal-generic-confirm')" class="flex-1 py-3 rounded-2xl bg-morandi-oat text-morandi-text font-bold text-sm hover:bg-morandi-border transition-colors">取消</button>
+                <button type="button" id="generic-confirm-yes" class="flex-1 py-3 rounded-2xl bg-morandi-roseDark text-white font-bold text-sm hover:opacity-90 transition-colors">確定</button>
             </div>
         </div>
     </div>
 
-    <!-- 輕量提示 Toast -->
+    <!-- Toast 提示訊息 -->
     <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col items-center gap-2"></div>
 
     <script>
         // ==========================================
-        // 1. 基礎資料定義（103班 28人名單 與 18項職位）
+        // 1. 雲端串接常數（不寫死外部網址）
+        // ==========================================
+        const STORAGE_KEY_BALLOTS = 'class103_ballots_v2';
+        const STORAGE_KEY_FINAL = 'class103_final_winners_v2';
+        const STORAGE_KEY_GAS = 'class103_gas_url';
+	const GAS_URL = 'https://script.google.com/macros/s/AKfycbx-uGsAgZc-0APkYRdJhaHQk8UUVrOpNTq6Lj3gUtT5HJ_U6hD5T7X9n7zkBVvDoahzFQ/execc';
+localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
+
+        // ==========================================
+        // 2. 103 班真實名單（28 人，不含 10 號）
         // ==========================================
         const STUDENTS = [
             { seat: 1,  name: '徐詩晴' },
@@ -420,6 +381,9 @@
             { seat: 29, name: '陳言昊' }
         ];
 
+        // ==========================================
+        // 3. 18 項幹部職位與最新工作執掌
+        // ==========================================
         const POSITIONS = [
             {
                 id: 'p1', name: '班長', currentSeat: 18, currentName: '蔡岑翎',
@@ -495,40 +459,30 @@
             }
         ];
 
-const STORAGE_KEY_BALLOTS = 'class103_ballots_v2';
-const STORAGE_KEY_FINAL = 'class103_final_winners_v2';
-const STORAGE_KEY_GAS = 'class103_gas_url';
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbyiXI4a5gDDDm3TToCXrYooFH03ofQQSBL6K1mpv2GwI6mO0E9RGEVOKH_KzYc6Nz6nFA/exec';
-localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
-        const TEACHER_CODE = '103103';
-
         // 應用程式狀態
-        let ballots = [];          // 所有已收集選票陣列 [{ voterSeat, voterName, ballot, timestamp }]
-        let finalWinners = {};     // 老師最終確定名單 { p1: '18 蔡岑翎', ... }
-        let currentVoter = null;   // { seat, name }
-        let currentVotes = {};     // { p1: '18' | 'abstain', ... }
-        let currentModes = {};     // { p1: 'keep' | 'other' | 'abstain' }
-        let currentRatings = {};   // { p1: 5 }
-        let currentComments = {};  // { p1: '辛苦了！' }
-        let teacherUnlocked = false;
+        let ballots = [];
+        let finalWinners = {};
+        let feedbackTextMap = {};
+        let currentVoter = null;
+        let currentDraft = {};
         let lastDataSource = '本機快取';
+        let genericConfirmCallback = null;
 
         // ==========================================
-        // 2. 初始化與 URL ?api= 參數處理
+        // 4. 初始化與工具函式
         // ==========================================
-        document.addEventListener('DOMContentLoaded', () => {
-            initApiParam();
+        document.addEventListener('DOMContentLoaded', function () {
+            readApiFromQuery();
             loadLocalData();
-            populateVoterSelect();
-            renderBallotCards();
             updateGasStatusUI();
+            populateVoterSelect();
         });
 
-        function initApiParam() {
+        function readApiFromQuery() {
             try {
                 const params = new URLSearchParams(window.location.search);
                 const apiUrl = params.get('api');
-                if (apiUrl && apiUrl.trim().startsWith('http')) {
+                if (apiUrl && apiUrl.trim()) {
                     localStorage.setItem(STORAGE_KEY_GAS, apiUrl.trim());
                 }
             } catch (e) {
@@ -542,35 +496,58 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
 
         function loadLocalData() {
             try {
-                const savedBallots = localStorage.getItem(STORAGE_KEY_BALLOTS);
-                ballots = savedBallots ? JSON.parse(savedBallots) : [];
-                const savedFinal = localStorage.getItem(STORAGE_KEY_FINAL);
-                finalWinners = savedFinal ? JSON.parse(savedFinal) : {};
+                const rawBallots = localStorage.getItem(STORAGE_KEY_BALLOTS);
+                ballots = rawBallots ? JSON.parse(rawBallots) : [];
+                if (!Array.isArray(ballots)) ballots = [];
             } catch (e) {
                 ballots = [];
+            }
+            try {
+                const rawFinal = localStorage.getItem(STORAGE_KEY_FINAL);
+                finalWinners = rawFinal ? JSON.parse(rawFinal) : {};
+                if (!finalWinners || typeof finalWinners !== 'object') finalWinners = {};
+            } catch (e) {
                 finalWinners = {};
             }
         }
 
-        function saveLocalBallots() {
-            try {
-                localStorage.setItem(STORAGE_KEY_BALLOTS, JSON.stringify(ballots));
-            } catch (e) {
-                console.warn('儲存本機選票失敗', e);
+        function saveBallotsLocal() {
+            localStorage.setItem(STORAGE_KEY_BALLOTS, JSON.stringify(ballots));
+        }
+
+        function saveFinalLocal() {
+            localStorage.setItem(STORAGE_KEY_FINAL, JSON.stringify(finalWinners));
+        }
+
+        function updateGasStatusUI() {
+            const url = getGasUrl();
+            const dot = document.getElementById('gas-status-dot');
+            const text = document.getElementById('gas-url-status-text');
+            const headerStatus = document.getElementById('header-sync-status');
+            const input = document.getElementById('gas-url-input');
+
+            if (input) input.value = url;
+            if (url) {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-morandi-sage';
+                if (text) text.textContent = '已綁定 Google 試算表網址';
+                if (headerStatus) headerStatus.textContent = '雲端同步已啟用';
+            } else {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-morandi-rose';
+                if (text) text.textContent = '尚未設定網址（目前僅存於本機）';
+                if (headerStatus) headerStatus.textContent = '本機模式（可於後台設定雲端網址）';
             }
         }
 
-        function saveFinalWinners() {
-            try {
-                localStorage.setItem(STORAGE_KEY_FINAL, JSON.stringify(finalWinners));
-            } catch (e) {
-                console.warn('儲存最終名單失敗', e);
+        function saveGasUrl() {
+            const input = document.getElementById('gas-url-input');
+            const val = input ? input.value.trim() : '';
+            localStorage.setItem(STORAGE_KEY_GAS, val);
+            updateGasStatusUI();
+            if (val) {
+                showToast('已儲存 Google 試算表網址！', 'success');
+            } else {
+                showToast('已清除 Google 試算表網址', 'info');
             }
-        }
-
-        function getStudentNameBySeat(seatStr) {
-            const s = STUDENTS.find(st => String(st.seat) === String(seatStr));
-            return s ? `${s.seat} ${s.name}` : String(seatStr);
         }
 
         function escapeHtml(str) {
@@ -582,57 +559,63 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
                 .replace(/'/g, '&#39;');
         }
 
-        function formatDuties(text) {
-            return escapeHtml(text).replace(/\n/g, '<br>');
+        function getStudentNameBySeat(seat) {
+            const s = STUDENTS.find(x => String(x.seat) === String(seat));
+            return s ? `${s.seat} ${s.name}` : String(seat);
         }
 
-        // ==========================================
-        // 3. UI 輔助函式（Toast、Modal、視圖切換）
-        // ==========================================
         function showToast(msg, type = 'info') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const el = document.createElement('div');
-            const bgClass = type === 'error'
-                ? 'bg-morandi-roseDark text-white'
-                : type === 'success'
-                    ? 'bg-morandi-sage text-white'
-                    : 'bg-morandi-text text-white';
-            el.className = `${bgClass} px-5 py-2.5 rounded-2xl text-sm font-bold shadow-lg animate-fade-in`;
+            const bgClass = type === 'success'
+                ? 'bg-morandi-sage text-white'
+                : (type === 'error' ? 'bg-morandi-roseDark text-white' : 'bg-morandi-text text-white');
+            el.className = `px-5 py-2.5 rounded-2xl text-sm font-bold shadow-lg ${bgClass} animate-fade-in`;
             el.textContent = msg;
             container.appendChild(el);
             setTimeout(() => {
                 el.style.opacity = '0';
                 el.style.transition = 'opacity 0.25s ease';
                 setTimeout(() => el.remove(), 250);
-            }, 2600);
+            }, 2200);
         }
 
         function openModal(id) {
-            document.getElementById(id).classList.remove('hidden');
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
         }
 
         function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
         }
 
-        function showGenericConfirm(title, msg, onConfirm) {
+        function showGenericConfirm(title, msg, onYes) {
             document.getElementById('generic-confirm-title').textContent = title;
             document.getElementById('generic-confirm-msg').textContent = msg;
+            genericConfirmCallback = onYes;
             const yesBtn = document.getElementById('generic-confirm-yes');
-            const newYes = yesBtn.cloneNode(true);
-            yesBtn.parentNode.replaceChild(newYes, yesBtn);
-            newYes.addEventListener('click', () => {
+            yesBtn.onclick = function () {
                 closeModal('modal-generic-confirm');
-                onConfirm();
-            });
+                if (typeof genericConfirmCallback === 'function') genericConfirmCallback();
+            };
             openModal('modal-generic-confirm');
         }
 
         function switchView(viewId) {
             ['view-intro', 'view-ballot', 'view-complete', 'view-teacher'].forEach(id => {
-                document.getElementById(id).classList.toggle('hidden', id !== viewId);
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
             });
-            document.getElementById('ballot-progress-bar').classList.toggle('hidden', viewId !== 'view-ballot');
+            const target = document.getElementById(viewId);
+            if (target) target.classList.remove('hidden');
+
+            const progressBar = document.getElementById('ballot-progress-bar');
+            if (progressBar) {
+                if (viewId === 'view-ballot') progressBar.classList.remove('hidden');
+                else progressBar.classList.add('hidden');
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -641,439 +624,396 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
             switchView('view-intro');
         }
 
-        function updateGasStatusUI() {
-            const url = getGasUrl();
-            const headerStatus = document.getElementById('header-sync-status');
-            const dot = document.getElementById('gas-status-dot');
-            const statusText = document.getElementById('gas-url-status-text');
-            const input = document.getElementById('gas-url-input');
-            if (input && document.activeElement !== input) {
-                input.value = url;
-            }
-            if (url) {
-                if (headerStatus) headerStatus.textContent = '已連結 Google 試算表雲端同步';
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-morandi-sage';
-                if (statusText) statusText.textContent = '已設定雲端網址';
-            } else {
-                if (headerStatus) headerStatus.textContent = '單機模式（尚未設定試算表網址）';
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-morandi-rose';
-                if (statusText) statusText.textContent = '尚未設定網址';
-            }
-        }
-
-        // ==========================================
-        // 4. 首頁：名單與開始投票
-        // ==========================================
-        function populateVoterSelect() {
-            const sel = document.getElementById('voter-select');
-            const votedSet = new Set(ballots.map(b => String(b.voterSeat)));
-            const currentVal = sel.value;
-            sel.innerHTML = '<option value="">-- 請下拉選取您的座號姓名 --</option>';
-            STUDENTS.forEach(s => {
-                const isVoted = votedSet.has(String(s.seat));
-                const opt = document.createElement('option');
-                opt.value = s.seat;
-                opt.textContent = `${s.seat} 號 ${s.name}${isVoted ? '（本機已投過票）' : ''}`;
-                sel.appendChild(opt);
-            });
-            if (currentVal) sel.value = currentVal;
-        }
-
-        function startVoting() {
-            const agreed = document.getElementById('agree-rules').checked;
-            const seat = document.getElementById('voter-select').value;
-            const hint = document.getElementById('voter-error-hint');
-
-            if (!agreed) {
-                hint.textContent = '請先勾選同意上方投票須知。';
-                hint.classList.remove('hidden');
-                showToast('請先勾選同意投票須知', 'error');
-                return;
-            }
-            if (!seat) {
-                hint.textContent = '請先選取您的座號與姓名。';
-                hint.classList.remove('hidden');
-                showToast('請先選取您的座號姓名', 'error');
-                return;
-            }
-
-            // 本機防重複檢查
-            if (ballots.some(b => String(b.voterSeat) === String(seat))) {
-                hint.textContent = '此座號已經投過票囉！每人限投一次。';
-                hint.classList.remove('hidden');
-                showToast('此座號已經投過票囉！', 'error');
-                return;
-            }
-
-            hint.classList.add('hidden');
-            const student = STUDENTS.find(s => String(s.seat) === String(seat));
-            currentVoter = student;
-            currentVotes = {};
-            currentModes = {};
-            currentRatings = {};
-            currentComments = {};
-
-            document.getElementById('current-voter-label').textContent = `${student.seat} ${student.name}`;
-            renderBallotCards();
-            updateAbstainLocks();
-            updateBallotProgress();
-            switchView('view-ballot');
-        }
-
-        function confirmCancelVote() {
-            showGenericConfirm('確定要返回首頁？', '返回首頁後，目前填寫到一半的選票將不會被保留。', () => {
+        function confirmReturnHome() {
+            showGenericConfirm('確定返回首頁？', '目前尚未送出的投票選項將會清空。', () => {
+                currentVoter = null;
+                currentDraft = {};
                 goHome();
             });
         }
 
         // ==========================================
-        // 5. 渲染 18 張投票與評分卡片（一列一個垂直選項）
+        // 5. 首頁選單與開始投票
         // ==========================================
+        function populateVoterSelect() {
+            const select = document.getElementById('voter-select');
+            if (!select) return;
+            const votedSeats = new Set(ballots.map(b => String(b.voterSeat)));
+            let html = '<option value="">-- 請下拉選取您的座號姓名 --</option>';
+            STUDENTS.forEach(s => {
+                const isVoted = votedSeats.has(String(s.seat));
+                html += `<option value="${s.seat}">${s.seat} ${s.name}${isVoted ? '（已投票）' : ''}</option>`;
+            });
+            select.innerHTML = html;
+        }
+
+        function startVoting() {
+            const agree = document.getElementById('agree-rules').checked;
+            const seatVal = document.getElementById('voter-select').value;
+            const hint = document.getElementById('voter-error-hint');
+            hint.classList.add('hidden');
+
+            if (!agree) {
+                hint.textContent = '請先勾選同意投票須知。';
+                hint.classList.remove('hidden');
+                return;
+            }
+            if (!seatVal) {
+                hint.textContent = '請先下拉選取您的座號與姓名。';
+                hint.classList.remove('hidden');
+                return;
+            }
+
+            const alreadyVoted = ballots.some(b => String(b.voterSeat) === String(seatVal));
+            if (alreadyVoted) {
+                hint.textContent = '此座號已完成投票，每人限投一次。';
+                hint.classList.remove('hidden');
+                return;
+            }
+
+            const student = STUDENTS.find(s => String(s.seat) === String(seatVal));
+            currentVoter = student;
+            currentDraft = {};
+            POSITIONS.forEach(pos => {
+                currentDraft[pos.id] = {
+                    mode: '',      // 'incumbent' | 'other' | 'abstain'
+                    choice: '',    // 座號或 'ABSTAIN'
+                    rating: null,  // 1~5
+                    comment: ''
+                };
+            });
+
+            document.getElementById('current-voter-label').textContent = `${student.seat} ${student.name}`;
+            renderBallotCards();
+            updateBallotProgress();
+            switchView('view-ballot');
+        }
+
+        // ==========================================
+        // 6. 投票卡片渲染與互動（一列一個＋最多棄權 1 項）
+        // ==========================================
+        function getAbstainUsedPosId() {
+            for (const pos of POSITIONS) {
+                if (currentDraft[pos.id] && currentDraft[pos.id].choice === 'ABSTAIN') {
+                    return pos.id;
+                }
+            }
+            return null;
+        }
+
         function renderBallotCards() {
             const container = document.getElementById('positions-container');
-            const studentOptions = STUDENTS.map(s => `<option value="${s.seat}">${s.seat} 號 ${s.name}</option>`).join('');
+            if (!container) return;
 
-            container.innerHTML = POSITIONS.map((pos, idx) => {
+            let html = '';
+            POSITIONS.forEach((pos, idx) => {
                 const hasCurrent = pos.currentSeat !== null;
-                const currentBadge = hasCurrent
-                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-morandi-oat text-morandi-text text-xs font-bold border border-morandi-border">現任：${pos.currentSeat} ${pos.currentName}</span>`
-                    : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-morandi-roseLight text-morandi-roseDark text-xs font-bold border border-morandi-rose/30">現任：無（空缺）</span>`;
+                const studentOptions = STUDENTS
+                    .map(s => `<option value="${s.seat}">${s.seat} ${s.name}</option>`)
+                    .join('');
 
-                const ratingBlock = hasCurrent ? `
-                    <div class="bg-white/80 rounded-2xl p-4 border border-morandi-border/80 space-y-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-morandi-muted">現任幹部表現評分（選填）</span>
-                            <div class="flex items-center gap-1" id="stars-${pos.id}">
-                                ${[1, 2, 3, 4, 5].map(star => `
-                                    <button type="button" onclick="setRating('${pos.id}', ${star})" class="star-btn text-2xl leading-none text-morandi-border focus:outline-none" data-star="${star}" aria-label="${star}星">★</button>
-                                `).join('')}
-                            </div>
-                        </div>
-                        <input type="text" id="comment-${pos.id}" oninput="currentComments['${pos.id}'] = this.value" placeholder="想對現任 ${pos.currentName} 說的悄悄話或建議（匿名・選填）" class="w-full px-3.5 py-2 rounded-xl bg-morandi-card border border-morandi-border text-xs sm:text-sm text-morandi-text focus:outline-none focus:border-morandi-blue">
-                    </div>
-                ` : '';
-
-                const keepOption = hasCurrent ? `
-                    <label id="opt-keep-${pos.id}" class="flex items-center gap-3 w-full p-3.5 rounded-2xl border-2 border-morandi-border bg-white cursor-pointer hover:border-morandi-blue/60 transition-all">
-                        <input type="radio" id="radio-keep-${pos.id}" name="choice-${pos.id}" value="keep" onchange="handleModeChange('${pos.id}', 'keep')" class="w-4 h-4 accent-morandi-blue shrink-0">
-                        <span class="text-sm font-bold text-morandi-text">推薦連任：${pos.currentSeat} 號 ${pos.currentName}</span>
-                    </label>
-                ` : '';
-
-                return `
-                <article id="card-${pos.id}" class="bg-morandi-card rounded-3xl p-5 sm:p-6 border-2 border-morandi-border shadow-card space-y-4 transition-colors">
-                    <!-- 卡片上方：職位名稱、工作內容、現任幹部 -->
-                    <div class="space-y-2.5">
+                html += `
+                <article id="card-${pos.id}" class="bg-morandi-card rounded-3xl p-5 sm:p-6 border-2 border-morandi-border shadow-card space-y-5 transition-colors">
+                    <!-- 職位標題與工作內容 -->
+                    <div class="space-y-2 border-b border-morandi-border pb-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
                                 <span class="w-7 h-7 rounded-xl bg-morandi-blue text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                                <h3 class="text-lg sm:text-xl font-bold text-morandi-text">${pos.name}</h3>
+                                <h3 class="text-lg sm:text-xl font-bold text-morandi-text">${escapeHtml(pos.name)}</h3>
                             </div>
-                            ${currentBadge}
+                            <span class="px-2.5 py-1 rounded-xl ${hasCurrent ? 'bg-morandi-sageLight text-morandi-text' : 'bg-morandi-oat text-morandi-muted'} text-xs font-bold">
+                                ${hasCurrent ? `現任：${pos.currentSeat} ${escapeHtml(pos.currentName)}` : '現任：無（本學期新設）'}
+                            </span>
                         </div>
-                        <div class="p-3.5 rounded-2xl bg-morandi-oat/45 border border-morandi-border/70 text-sm text-morandi-text leading-relaxed">
-                            <div class="text-[11px] font-bold text-morandi-muted mb-1">工作內容</div>
-                            <div>${formatDuties(pos.duties)}</div>
-                        </div>
+                        <div class="text-sm text-morandi-muted bg-white/70 rounded-2xl p-3.5 border border-morandi-border/70 whitespace-pre-line leading-relaxed">${escapeHtml(pos.duties)}</div>
                     </div>
 
-                    ${ratingBlock}
-
-                    <!-- 卡片下方：一列一個垂直單欄投票選項 -->
-                    <div class="space-y-2.5 pt-1">
-                        <div class="text-xs font-bold text-morandi-muted flex items-center justify-between">
-                            <span>請選擇新任「${pos.name}」人選 <span class="text-morandi-roseDark">*</span></span>
-                            <span id="card-status-${pos.id}" class="text-[11px] font-bold text-morandi-roseDark">尚未選擇</span>
+                    <!-- 現任幹部滿意度評分與匿名悄悄話 -->
+                    ${hasCurrent ? `
+                    <div class="bg-morandi-oat/45 rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-morandi-text">現任幹部表現評分（${pos.currentSeat} ${escapeHtml(pos.currentName)}）</span>
+                            <span id="rating-label-${pos.id}" class="text-xs font-bold text-morandi-muted">選填 1～5 星</span>
                         </div>
+                        <div class="flex items-center gap-2">
+                            ${[1, 2, 3, 4, 5].map(star => `
+                                <button type="button" onclick="setRating('${pos.id}', ${star})" id="star-${pos.id}-${star}" class="star-btn text-2xl sm:text-3xl text-gray-300 focus:outline-none" aria-label="${star} 星">★</button>
+                            `).join('')}
+                        </div>
+                        <input type="text" id="comment-${pos.id}" oninput="setComment('${pos.id}', this.value)" placeholder="給現任幹部的匿名悄悄話（選填，僅供老師與幹部參考）" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-morandi-border text-sm text-morandi-text focus:outline-none focus:border-morandi-blue">
+                    </div>
+                    ` : ''}
 
+                    <!-- 新任人選投票（一列一個垂直單欄排版） -->
+                    <div class="space-y-2.5">
+                        <div class="text-sm font-bold text-morandi-text">請選擇「${escapeHtml(pos.name)}」新任人選 <span class="text-morandi-roseDark">*</span></div>
                         <div class="flex flex-col gap-2.5">
-                            ${keepOption}
-
-                            <label id="opt-other-${pos.id}" class="flex flex-col gap-2.5 w-full p-3.5 rounded-2xl border-2 border-morandi-border bg-white cursor-pointer hover:border-morandi-blue/60 transition-all">
-                                <div class="flex items-center gap-3">
-                                    <input type="radio" id="radio-other-${pos.id}" name="choice-${pos.id}" value="other" onchange="handleModeChange('${pos.id}', 'other')" class="w-4 h-4 accent-morandi-blue shrink-0">
-                                    <span class="text-sm font-bold text-morandi-text">推薦其他同學</span>
-                                </div>
-                                <div id="other-select-wrap-${pos.id}" class="hidden pl-7">
-                                    <select id="other-select-${pos.id}" onchange="handleOtherSelect('${pos.id}', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-morandi-card border border-morandi-border text-sm font-medium text-morandi-text focus:outline-none focus:border-morandi-blue">
-                                        <option value="">-- 請選擇要推薦的同學 --</option>
-                                        ${studentOptions}
-                                    </select>
-                                </div>
+                            ${hasCurrent ? `
+                            <label id="opt-inc-${pos.id}" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border-2 border-morandi-border cursor-pointer hover:border-morandi-blue/60 transition-colors">
+                                <input type="radio" name="choice-${pos.id}" value="incumbent" onchange="selectVoteMode('${pos.id}', 'incumbent')" class="w-4 h-4 accent-morandi-blue shrink-0">
+                                <span class="text-sm sm:text-base font-medium text-morandi-text">續任／連任現任幹部（<strong>${pos.currentSeat} ${escapeHtml(pos.currentName)}</strong>）</span>
                             </label>
+                            ` : ''}
 
-                            <label id="opt-abstain-${pos.id}" class="flex items-center justify-between gap-3 w-full p-3.5 rounded-2xl border-2 border-morandi-border bg-white cursor-pointer hover:border-morandi-blue/60 transition-all">
+                            <div id="opt-other-${pos.id}" class="p-3.5 rounded-2xl bg-white border-2 border-morandi-border hover:border-morandi-blue/60 transition-colors space-y-2.5">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="radio" name="choice-${pos.id}" value="other" onchange="selectVoteMode('${pos.id}', 'other')" class="w-4 h-4 accent-morandi-blue shrink-0">
+                                    <span class="text-sm sm:text-base font-medium text-morandi-text">推薦其他同學</span>
+                                </label>
+                                <select id="select-other-${pos.id}" onchange="selectOtherStudent('${pos.id}', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-morandi-bg border border-morandi-border text-sm text-morandi-text focus:outline-none focus:border-morandi-blue">
+                                    <option value="">-- 請選擇推薦同學 --</option>
+                                    ${studentOptions}
+                                </select>
+                            </div>
+
+                            <label id="opt-abstain-${pos.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border-2 border-morandi-border cursor-pointer hover:border-morandi-rose/70 transition-colors">
                                 <div class="flex items-center gap-3">
-                                    <input type="radio" id="radio-abstain-${pos.id}" name="choice-${pos.id}" value="abstain" onchange="handleModeChange('${pos.id}', 'abstain')" class="w-4 h-4 accent-morandi-blue shrink-0">
-                                    <span class="text-sm font-bold text-morandi-muted">棄權（本職位不投票）</span>
+                                    <input type="radio" name="choice-${pos.id}" id="radio-abstain-${pos.id}" value="abstain" onchange="selectVoteMode('${pos.id}', 'abstain')" class="w-4 h-4 accent-morandi-roseDark shrink-0">
+                                    <span class="text-sm sm:text-base font-medium text-morandi-text">棄權（每人最多限用 1 項）</span>
                                 </div>
-                                <span id="abstain-limit-hint-${pos.id}" class="hidden text-xs font-bold text-morandi-roseDark bg-morandi-roseLight px-2 py-0.5 rounded-lg shrink-0">已達棄權上限 (1/1)</span>
+                                <span id="lock-hint-${pos.id}" class="hidden text-[11px] font-bold text-morandi-roseDark shrink-0">棄權額度已用完</span>
                             </label>
                         </div>
                     </div>
                 </article>`;
-            }).join('');
+            });
+
+            container.innerHTML = html;
         }
 
         function setRating(posId, star) {
-            currentRatings[posId] = star;
-            const wrap = document.getElementById(`stars-${posId}`);
-            if (!wrap) return;
-            wrap.querySelectorAll('.star-btn').forEach(btn => {
-                const s = Number(btn.getAttribute('data-star'));
-                btn.classList.toggle('text-amber-400', s <= star);
-                btn.classList.toggle('text-morandi-border', s > star);
-            });
+            currentDraft[posId].rating = star;
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`star-${posId}-${i}`);
+                if (!btn) continue;
+                if (i <= star) {
+                    btn.classList.remove('text-gray-300');
+                    btn.classList.add('text-amber-400');
+                } else {
+                    btn.classList.remove('text-amber-400');
+                    btn.classList.add('text-gray-300');
+                }
+            }
+            const lbl = document.getElementById(`rating-label-${posId}`);
+            if (lbl) lbl.textContent = `已評分：${star} 顆星`;
         }
 
-        function handleModeChange(posId, mode) {
-            // 嚴格限制每人最多只能棄權 1 項
-            const abstainCount = Object.values(currentVotes).filter(v => v === 'abstain').length;
-            if (mode === 'abstain' && currentVotes[posId] !== 'abstain' && abstainCount >= 1) {
-                showToast('每人最多只能棄權 1 項喔！', 'error');
-                const radio = document.getElementById(`radio-abstain-${posId}`);
-                if (radio) radio.checked = false;
-                return;
-            }
+        function setComment(posId, value) {
+            currentDraft[posId].comment = value;
+        }
 
-            currentModes[posId] = mode;
+        function selectVoteMode(posId, mode) {
             const pos = POSITIONS.find(p => p.id === posId);
+            if (!pos) return;
 
-            ['keep', 'other', 'abstain'].forEach(m => {
-                const el = document.getElementById(`opt-${m}-${posId}`);
-                if (!el) return;
-                el.classList.toggle('border-morandi-blue', m === mode);
-                el.classList.toggle('bg-morandi-blue/5', m === mode);
-                el.classList.toggle('border-morandi-border', m !== mode);
-                el.classList.toggle('bg-white', m !== mode);
-            });
-
-            const otherWrap = document.getElementById(`other-select-wrap-${posId}`);
-            if (mode === 'keep' && pos.currentSeat !== null) {
-                otherWrap.classList.add('hidden');
-                currentVotes[posId] = String(pos.currentSeat);
-            } else if (mode === 'abstain') {
-                otherWrap.classList.add('hidden');
-                currentVotes[posId] = 'abstain';
+            if (mode === 'abstain') {
+                const usedBy = getAbstainUsedPosId();
+                if (usedBy && usedBy !== posId) {
+                    const r = document.getElementById(`radio-abstain-${posId}`);
+                    if (r) r.checked = false;
+                    showToast('每人最多只能棄權 1 項！', 'error');
+                    return;
+                }
+                currentDraft[posId].mode = 'abstain';
+                currentDraft[posId].choice = 'ABSTAIN';
+            } else if (mode === 'incumbent') {
+                currentDraft[posId].mode = 'incumbent';
+                currentDraft[posId].choice = String(pos.currentSeat);
             } else if (mode === 'other') {
-                otherWrap.classList.remove('hidden');
-                const selVal = document.getElementById(`other-select-${posId}`).value;
-                if (selVal) currentVotes[posId] = selVal;
-                else delete currentVotes[posId];
+                currentDraft[posId].mode = 'other';
+                const sel = document.getElementById(`select-other-${posId}`);
+                currentDraft[posId].choice = sel ? sel.value : '';
             }
 
-            updateCardVisual(posId);
-            updateAbstainLocks();
+            syncAbstainLocks();
             updateBallotProgress();
         }
 
-        function handleOtherSelect(posId, val) {
-            if (val) currentVotes[posId] = val;
-            else delete currentVotes[posId];
-            updateCardVisual(posId);
+        function selectOtherStudent(posId, seatVal) {
+            const radio = document.querySelector(`input[name="choice-${posId}"][value="other"]`);
+            if (radio) radio.checked = true;
+            currentDraft[posId].mode = 'other';
+            currentDraft[posId].choice = seatVal;
+            syncAbstainLocks();
             updateBallotProgress();
         }
 
-        function updateCardVisual(posId) {
-            const card = document.getElementById(`card-${posId}`);
-            const status = document.getElementById(`card-status-${posId}`);
-            const done = Object.prototype.hasOwnProperty.call(currentVotes, posId);
-            if (card) {
-                card.classList.toggle('border-morandi-sage/70', done);
-                card.classList.toggle('border-morandi-border', !done);
-            }
-            if (status) {
-                status.textContent = done ? '已完成 ✓' : '尚未選擇';
-                status.className = done
-                    ? 'text-[11px] font-bold text-morandi-sage'
-                    : 'text-[11px] font-bold text-morandi-roseDark';
-            }
-        }
-
-        function updateAbstainLocks() {
-            const abstainedPosId = Object.keys(currentVotes).find(id => currentVotes[id] === 'abstain') || null;
-            const count = abstainedPosId ? 1 : 0;
-
-            const badgeCount = document.getElementById('ballot-abstain-count');
-            const badgeWrap = document.getElementById('ballot-abstain-badge');
-            if (badgeCount) badgeCount.textContent = count;
-            if (badgeWrap) {
-                badgeWrap.classList.toggle('bg-morandi-roseLight', count >= 1);
-                badgeWrap.classList.toggle('border-morandi-rose/50', count >= 1);
-                badgeWrap.classList.toggle('bg-morandi-oat', count === 0);
-                badgeWrap.classList.toggle('border-morandi-border', count === 0);
-            }
-
+        function syncAbstainLocks() {
+            const usedBy = getAbstainUsedPosId();
             POSITIONS.forEach(pos => {
+                const isLocked = usedBy !== null && usedBy !== pos.id;
                 const radio = document.getElementById(`radio-abstain-${pos.id}`);
                 const label = document.getElementById(`opt-abstain-${pos.id}`);
-                const hint = document.getElementById(`abstain-limit-hint-${pos.id}`);
+                const hint = document.getElementById(`lock-hint-${pos.id}`);
                 if (!radio || !label || !hint) return;
 
-                const shouldLock = abstainedPosId !== null && abstainedPosId !== pos.id;
-                radio.disabled = shouldLock;
-                if (shouldLock) {
-                    label.classList.add('opacity-50', 'cursor-not-allowed', 'bg-morandi-oat/40');
-                    label.classList.remove('cursor-pointer', 'hover:border-morandi-blue/60', 'bg-white');
+                radio.disabled = isLocked;
+                if (isLocked) {
+                    label.classList.add('opacity-50', 'bg-morandi-oat/50', 'cursor-not-allowed');
+                    label.classList.remove('bg-white', 'cursor-pointer');
                     hint.classList.remove('hidden');
                 } else {
-                    label.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-morandi-oat/40');
-                    label.classList.add('cursor-pointer', 'hover:border-morandi-blue/60');
-                    if (currentModes[pos.id] !== 'abstain') label.classList.add('bg-white');
+                    label.classList.remove('opacity-50', 'bg-morandi-oat/50', 'cursor-not-allowed');
+                    label.classList.add('bg-white', 'cursor-pointer');
                     hint.classList.add('hidden');
                 }
             });
         }
 
         function updateBallotProgress() {
-            const doneCount = Object.keys(currentVotes).length;
-            const pct = Math.round((doneCount / POSITIONS.length) * 100);
-            document.getElementById('ballot-done-count').textContent = doneCount;
-            document.getElementById('ballot-progress-fill').style.width = `${pct}%`;
+            let done = 0;
+            let abstainCount = 0;
+
+            POSITIONS.forEach(pos => {
+                const d = currentDraft[pos.id];
+                const card = document.getElementById(`card-${pos.id}`);
+                const isDone = d && d.choice !== '';
+                if (isDone) {
+                    done++;
+                    if (d.choice === 'ABSTAIN') abstainCount++;
+                    if (card) {
+                        card.classList.remove('border-morandi-border', 'border-morandi-rose');
+                        card.classList.add('border-morandi-sage');
+                    }
+                } else {
+                    if (card) {
+                        card.classList.remove('border-morandi-sage');
+                        card.classList.add('border-morandi-border');
+                    }
+                }
+            });
+
+            document.getElementById('ballot-done-count').textContent = done;
+            document.getElementById('ballot-abstain-count').textContent = abstainCount;
+            document.getElementById('ballot-progress-fill').style.width = `${Math.round((done / POSITIONS.length) * 100)}%`;
 
             const hint = document.getElementById('submit-summary-hint');
-            if (doneCount === POSITIONS.length) {
-                hint.textContent = '18 項職位已全數完成，可以送出選票囉！';
-                hint.className = 'text-sm text-morandi-sage font-bold';
-            } else {
-                hint.textContent = `尚有 ${POSITIONS.length - doneCount} 項職位未完成，請全部作答後再送出。`;
-                hint.className = 'text-sm text-morandi-muted font-medium';
+            if (hint) {
+                if (done === POSITIONS.length) {
+                    hint.textContent = '已完成全部 18 項職位作答，可以送出選票囉！';
+                    hint.className = 'text-sm text-morandi-sage font-bold';
+                } else {
+                    hint.textContent = `尚有 ${POSITIONS.length - done} 項職位尚未完成作答。`;
+                    hint.className = 'text-sm text-morandi-muted font-medium';
+                }
             }
         }
 
         // ==========================================
-        // 6. 送出選票（Google 試算表 POST + 本機備份）
+        // 7. 送出選票與雲端寫入 (POST)
         // ==========================================
-        function openSubmitModal() {
-            const firstMissing = POSITIONS.find(pos => !Object.prototype.hasOwnProperty.call(currentVotes, pos.id));
-            if (firstMissing) {
-                showToast(`「${firstMissing.name}」尚未選擇人選喔！`, 'error');
+        function openSubmitConfirmModal() {
+            const missing = POSITIONS.filter(pos => !currentDraft[pos.id] || currentDraft[pos.id].choice === '');
+            if (missing.length > 0) {
+                const firstMissing = missing[0];
                 const card = document.getElementById(`card-${firstMissing.id}`);
-                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return;
-            }
-            const abstainTotal = Object.values(currentVotes).filter(v => v === 'abstain').length;
-            if (abstainTotal > 1) {
-                showToast('每人最多只能棄權 1 項，請調整後再送出！', 'error');
+                if (card) {
+                    card.classList.add('border-morandi-rose');
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                showToast(`尚有 ${missing.length} 項未完成，請先完成「${firstMissing.name}」`, 'error');
                 return;
             }
 
-            document.getElementById('confirm-voter-text').textContent = `${currentVoter.seat} 號 ${currentVoter.name}`;
+            document.getElementById('confirm-voter-text').textContent = `${currentVoter.seat} ${currentVoter.name}`;
             openModal('modal-submit-confirm');
         }
 
         async function finalSubmitBallot() {
             const btn = document.getElementById('btn-final-submit');
             btn.disabled = true;
-            btn.textContent = '傳送中...';
+            btn.textContent = '送出中...';
 
-            const ballotPayload = {};
+            const formattedBallot = {};
             POSITIONS.forEach(pos => {
-                ballotPayload[pos.id] = {
-                    choice: currentVotes[pos.id],
-                    rating: currentRatings[pos.id] || null,
-                    comment: (currentComments[pos.id] || '').trim()
+                const d = currentDraft[pos.id];
+                formattedBallot[pos.name] = {
+                    choice: d.choice === 'ABSTAIN' ? '棄權' : getStudentNameBySeat(d.choice),
+                    seatChoice: d.choice,
+                    rating: d.rating,
+                    comment: (d.comment || '').trim()
                 };
             });
 
-            const record = {
-                timestamp: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }),
+            const payload = {
                 voterSeat: String(currentVoter.seat),
                 voterName: currentVoter.name,
-                ballot: ballotPayload
+                ballot: formattedBallot
             };
 
-            const gasUrl = getGasUrl();
-            let cloudMsg = '選票已安全儲存於本機。';
+            const record = {
+                timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+                voterSeat: String(currentVoter.seat),
+                voterName: currentVoter.name,
+                ballot: formattedBallot
+            };
 
+            // 寫入本機 localStorage
+            const existingIdx = ballots.findIndex(b => String(b.voterSeat) === String(record.voterSeat));
+            if (existingIdx >= 0) ballots[existingIdx] = record;
+            else ballots.push(record);
+            saveBallotsLocal();
+
+            // 若有設定 GAS_URL 則同步寫入 Google 試算表
+            const gasUrl = getGasUrl();
+            let cloudMsg = '您的選票已紀錄於本機系統。';
             if (gasUrl) {
                 try {
                     const res = await fetch(gasUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            voterSeat: record.voterSeat,
-                            voterName: record.voterName,
-                            ballot: record.ballot
-                        })
+                        body: JSON.stringify(payload)
                     });
-                    const data = await res.json();
-                    if (data && data.status === 'duplicate') {
-                        closeModal('modal-submit-confirm');
-                        showToast('此座號已經投過票囉！', 'error');
-                        btn.disabled = false;
-                        btn.textContent = '確定送出';
-                        return;
+                    if (res.ok) {
+                        cloudMsg = '您的選票與幹部回饋已成功同步寫入 Google 試算表！';
+                    } else {
+                        cloudMsg = '選票已存於本機（雲端回應異常，請通知老師檢查試算表）。';
                     }
-                    if (data && data.status === 'success') {
-                        cloudMsg = '您的選票已同步送達 Google 試算表雲端！';
-                    }
-                } catch (err) {
-                    console.warn('雲端傳送失敗，已改存本機備份', err);
-                    cloudMsg = '雲端連線暫時忙碌，選票已先備份於本機裝置。';
+                } catch (e) {
+                    console.warn('POST 雲端寫入失敗', e);
+                    cloudMsg = '選票已先存於本機（目前網路無法連線至試算表）。';
                 }
-            }
-
-            // 同步備份一份到 localStorage
-            if (!ballots.some(b => String(b.voterSeat) === String(record.voterSeat))) {
-                ballots.push(record);
-                saveLocalBallots();
             }
 
             btn.disabled = false;
             btn.textContent = '確定送出';
             closeModal('modal-submit-confirm');
-
             document.getElementById('complete-status-text').textContent = cloudMsg;
+            currentVoter = null;
+            currentDraft = {};
             switchView('view-complete');
-            showToast('投票成功！', 'success');
         }
 
         // ==========================================
-        // 7. 教師開票與管理後台（無密碼提示）
+        // 8. 教師身分驗證與開票後台
         // ==========================================
-        function openTeacherEntry() {
-            if (teacherUnlocked) {
-                updateGasStatusUI();
-                renderTeacherDashboard();
-                switchView('view-teacher');
-                return;
-            }
-            document.getElementById('teacher-pwd-input').value = '';
-            document.getElementById('teacher-pwd-error').classList.add('hidden');
+        function openTeacherAuthModal() {
+            const input = document.getElementById('teacher-pwd-input');
+            const err = document.getElementById('teacher-pwd-error');
+            if (input) input.value = '';
+            if (err) err.classList.add('hidden');
             openModal('modal-teacher-auth');
-            setTimeout(() => document.getElementById('teacher-pwd-input').focus(), 100);
+            setTimeout(() => { if (input) input.focus(); }, 100);
         }
 
         function verifyTeacherPwd() {
-            const val = document.getElementById('teacher-pwd-input').value.trim();
+            const input = document.getElementById('teacher-pwd-input');
             const err = document.getElementById('teacher-pwd-error');
-            if (val === TEACHER_CODE) {
-                teacherUnlocked = true;
+            const inputVal = input ? input.value : '';
+
+            if (inputVal.trim() === '103103') {
                 closeModal('modal-teacher-auth');
                 updateGasStatusUI();
                 renderTeacherDashboard();
                 switchView('view-teacher');
+                showToast('歡迎進入教師管理後台', 'success');
             } else {
-                err.textContent = '管理密碼不正確，請重新輸入。';
-                err.classList.remove('hidden');
+                if (err) {
+                    err.textContent = '管理密碼錯誤，請重新輸入。';
+                    err.classList.remove('hidden');
+                }
+                if (input) input.select();
             }
-        }
-
-        function saveGasUrl() {
-            const val = document.getElementById('gas-url-input').value.trim();
-            if (val && !val.startsWith('http')) {
-                showToast('請輸入有效的 http / https 網址', 'error');
-                return;
-            }
-            if (val) {
-                localStorage.setItem(STORAGE_KEY_GAS, val);
-                showToast('已儲存 Google 試算表網址！', 'success');
-            } else {
-                localStorage.removeItem(STORAGE_KEY_GAS);
-                showToast('已清除試算表網址設定');
-            }
-            updateGasStatusUI();
         }
 
         async function syncFromGAS() {
@@ -1083,28 +1023,28 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
                 return;
             }
             const btn = document.getElementById('btn-sync-gas');
-            const icon = document.getElementById('sync-icon');
             btn.disabled = true;
-            icon.textContent = '⏳';
+            btn.innerHTML = '<span>⏳ 同步中...</span>';
 
             try {
-                const res = await fetch(gasUrl);
+                const sep = gasUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${gasUrl}${sep}t=${Date.now()}`, { method: 'GET' });
                 const data = await res.json();
-                if (data && data.status === 'success' && Array.isArray(data.ballots)) {
+                if (data && Array.isArray(data.ballots)) {
                     ballots = data.ballots;
-                    saveLocalBallots();
-                    lastDataSource = `Google 試算表雲端（${new Date().toLocaleTimeString('zh-TW')} 同步）`;
+                    saveBallotsLocal();
+                    lastDataSource = `已同步 Google 試算表（${new Date().toLocaleTimeString('zh-TW', { hour12: false })}）`;
                     renderTeacherDashboard();
-                    showToast(`同步成功！共載入 ${ballots.length} 份選票`, 'success');
+                    showToast(`同步成功！共載入 ${ballots.length} 筆選票`, 'success');
                 } else {
-                    showToast('同步失敗：試算表回傳格式不正確', 'error');
+                    showToast('試算表回傳格式不正確', 'error');
                 }
-            } catch (err) {
-                console.error(err);
-                showToast('無法連線至試算表，請確認網址與「所有人」存取權限', 'error');
+            } catch (e) {
+                console.warn('GET 同步失敗', e);
+                showToast('無法從試算表同步，請確認網址與部署權限', 'error');
             } finally {
                 btn.disabled = false;
-                icon.textContent = '🔄';
+                btn.innerHTML = '<span>🔄 從試算表同步最新結果</span>';
             }
         }
 
@@ -1112,33 +1052,37 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
             const stats = {};
             POSITIONS.forEach(pos => {
                 stats[pos.id] = {
-                    counts: {},     // { '18': 5, ... }
-                    abstain: 0,
+                    counts: {},     // { '18 蔡岑翎': 10 }
                     validTotal: 0,
+                    abstain: 0,
                     ratings: [],
                     comments: []
                 };
             });
 
-            ballots.forEach(record => {
-                const b = record.ballot || {};
+            ballots.forEach(b => {
+                const ballotData = b.ballot || {};
                 POSITIONS.forEach(pos => {
-                    const entry = b[pos.id];
-                    if (!entry) return;
-                    const choice = typeof entry === 'string' ? entry : entry.choice;
-                    if (choice === 'abstain') {
-                        stats[pos.id].abstain += 1;
-                    } else if (choice) {
-                        stats[pos.id].counts[choice] = (stats[pos.id].counts[choice] || 0) + 1;
-                        stats[pos.id].validTotal += 1;
+                    // 相容以職位名稱或 id 當 key 的資料格式
+                    const item = ballotData[pos.name] || ballotData[pos.id];
+                    if (!item) return;
+
+                    const st = stats[pos.id];
+                    const choice = String(item.choice || '').trim();
+                    if (choice === '棄權' || choice === 'ABSTAIN') {
+                        st.abstain++;
+                    } else if (choice !== '') {
+                        st.counts[choice] = (st.counts[choice] || 0) + 1;
+                        st.validTotal++;
                     }
-                    if (typeof entry === 'object' && entry !== null) {
-                        if (entry.rating && Number(entry.rating) >= 1 && Number(entry.rating) <= 5) {
-                            stats[pos.id].ratings.push(Number(entry.rating));
-                        }
-                        if (entry.comment && String(entry.comment).trim()) {
-                            stats[pos.id].comments.push(String(entry.comment).trim());
-                        }
+
+                    if (item.rating !== null && item.rating !== undefined && item.rating !== '' && !isNaN(Number(item.rating))) {
+                        const num = Number(item.rating);
+                        if (num >= 1 && num <= 5) st.ratings.push(num);
+                    }
+
+                    if (item.comment && String(item.comment).trim() !== '') {
+                        st.comments.push(String(item.comment).trim());
                     }
                 });
             });
@@ -1146,14 +1090,13 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
         }
 
         function renderTeacherDashboard() {
-            document.getElementById('teacher-data-source').textContent = `資料來源：${lastDataSource}`;
+            document.getElementById('teacher-data-source').textContent = lastDataSource;
 
-            // 投票進度與已/未投票名單
+            // 投票進度與座號清單
             const votedSeats = new Set(ballots.map(b => String(b.voterSeat)));
             const votedStudents = STUDENTS.filter(s => votedSeats.has(String(s.seat)));
             const unvotedStudents = STUDENTS.filter(s => !votedSeats.has(String(s.seat)));
-            const total = STUDENTS.length;
-            const pct = Math.round((votedStudents.length / total) * 100);
+            const pct = Math.round((votedStudents.length / STUDENTS.length) * 100);
 
             document.getElementById('stat-voted-count').textContent = votedStudents.length;
             document.getElementById('stat-voted-percent').textContent = pct;
@@ -1167,94 +1110,147 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
 
             document.getElementById('stat-unvoted-list').innerHTML = unvotedStudents.length
                 ? unvotedStudents.map(s => `<span class="px-2 py-0.5 rounded-lg bg-morandi-roseLight text-morandi-roseDark font-medium">${s.seat} ${s.name}</span>`).join('')
-                : '<span class="text-morandi-sage font-bold">全班皆已完成投票！</span>';
+                : '<span class="text-morandi-sage font-bold">全班已完成投票！</span>';
 
-            // 18 項統計表格
+            // 18 張職位開票結果與回饋卡片
             const stats = computeStats();
-            const tbody = document.getElementById('teacher-results-tbody');
+            const container = document.getElementById('teacher-results-cards');
+            feedbackTextMap = {};
 
-            tbody.innerHTML = POSITIONS.map(pos => {
+            container.innerHTML = POSITIONS.map(pos => {
                 const st = stats[pos.id];
-                const sortedCandidates = Object.entries(st.counts).sort((a, b) => b[1] - a[1]);
-                const topVotes = sortedCandidates.length ? sortedCandidates[0][1] : 0;
-                const totalPosVotes = st.validTotal + st.abstain;
-                const abstainWarning = totalPosVotes > 0 && (st.abstain >= st.validTotal || st.validTotal === 0);
+                const sorted = Object.entries(st.counts).sort((a, b) => b[1] - a[1]);
+                const totalResponses = st.validTotal + st.abstain;
+                const highAbstain = totalResponses > 0 && st.abstain >= Math.max(3, Math.ceil(totalResponses * 0.2));
 
-                // 平均星等與悄悄話
-                let ratingHtml = '<span class="text-xs text-morandi-muted">無現任幹部</span>';
+                // 推薦名單
+                const suggested = sorted.length === 1 || (sorted.length > 1 && sorted[0][1] > sorted[1][1])
+                    ? sorted[0][0]
+                    : (sorted.length > 1 ? '同票待定' : '');
+                const finalVal = Object.prototype.hasOwnProperty.call(finalWinners, pos.id)
+                    ? finalWinners[pos.id]
+                    : suggested;
+
+                // 得票排行榜 HTML
+                const rankingHtml = sorted.length
+                    ? sorted.map(([name, count], i) => `
+                        <div class="flex items-center justify-between gap-2 text-sm py-1 ${i === 0 ? 'font-bold text-morandi-text' : 'text-morandi-muted'}">
+                            <span>${i === 0 ? '🏅 ' : ''}${escapeHtml(name)}</span>
+                            <span class="px-2 py-0.5 rounded-lg ${i === 0 ? 'bg-morandi-sageLight text-morandi-text' : 'bg-morandi-oat text-morandi-muted'} text-xs font-bold">${count} 票</span>
+                        </div>
+                    `).join('')
+                    : '<div class="text-xs text-morandi-muted">尚無有效票</div>';
+
+                // 現任幹部回饋區 HTML（直接顯示平均評價星等＋匿名悄悄話列表）
+                let feedbackSectionHtml = '<div class="text-xs text-morandi-muted bg-morandi-oat/50 rounded-2xl p-4">無現任幹部</div>';
                 if (pos.currentSeat !== null) {
                     const avg = st.ratings.length
                         ? (st.ratings.reduce((a, b) => a + b, 0) / st.ratings.length).toFixed(1)
                         : null;
+
+                    // 整理一鍵複製文字
+                    let copyText = `【${pos.name}｜現任：${pos.currentSeat} ${pos.currentName}】\n`;
+                    copyText += avg
+                        ? `平均評價星等：⭐ ${avg} / 5.0（共 ${st.ratings.length} 人評分）\n`
+                        : `平均評價星等：尚無評分\n`;
+                    copyText += st.comments.length
+                        ? `全班匿名悄悄話：\n${st.comments.map(c => `• ${c}`).join('\n')}`
+                        : `全班匿名悄悄話：\n• 尚無悄悄話`;
+                    feedbackTextMap[pos.id] = copyText;
+
                     const commentsHtml = st.comments.length
-                        ? `<details class="mt-1.5">
-                            <summary class="cursor-pointer text-[11px] font-bold text-morandi-blue hover:underline">查看 ${st.comments.length} 則匿名悄悄話</summary>
-                            <ul class="mt-1.5 space-y-1 pl-3 border-l-2 border-morandi-border text-[11px] text-morandi-muted">
-                                ${st.comments.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
-                            </ul>
-                           </details>`
-                        : `<div class="text-[11px] text-morandi-muted mt-1">尚無悄悄話</div>`;
-                    ratingHtml = `
-                        <div class="font-bold text-morandi-text">${pos.currentSeat} ${pos.currentName}</div>
-                        <div class="text-xs text-morandi-muted mt-0.5">
-                            平均：${avg ? `<strong class="text-amber-500">★ ${avg}</strong> (${st.ratings.length}人評分)` : '尚無評分'}
+                        ? `<ul class="space-y-1.5 mt-2">${st.comments.map(c => `<li class="text-xs sm:text-sm text-morandi-text bg-white rounded-xl px-3 py-2 border border-morandi-border">“${escapeHtml(c)}”</li>`).join('')}</ul>`
+                        : `<div class="text-xs text-morandi-muted mt-1.5">尚無悄悄話</div>`;
+
+                    feedbackSectionHtml = `
+                        <div class="bg-morandi-oat/50 rounded-2xl p-4 space-y-2.5 border border-morandi-border/70">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-bold text-morandi-muted">現任幹部回饋區（${pos.currentSeat} ${escapeHtml(pos.currentName)}）</div>
+                                    <div class="text-sm sm:text-base font-bold text-morandi-text mt-0.5">
+                                        ${avg ? `⭐ ${avg} / 5.0 <span class="text-xs font-normal text-morandi-muted">（共 ${st.ratings.length} 人評分）</span>` : '<span class="text-xs font-normal text-morandi-muted">尚無星等評分</span>'}
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyFeedback('${pos.id}', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-morandi-blue hover:text-white text-morandi-text text-xs font-bold border border-morandi-border shadow-sm transition-colors">
+                                    📋 複製回饋給該幹部
+                                </button>
+                            </div>
+                            <div class="pt-1 border-t border-morandi-border/70">
+                                <div class="text-xs font-bold text-morandi-muted">全班匿名悄悄話（${st.comments.length} 則）</div>
+                                ${commentsHtml}
+                            </div>
                         </div>
-                        ${commentsHtml}
                     `;
                 }
 
-                // 得票明細標籤
-                const candidatesBadges = sortedCandidates.length
-                    ? sortedCandidates.map(([seat, count]) => {
-                        const isTop = count === topVotes && topVotes > 0;
-                        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold ${isTop ? 'bg-morandi-blue text-white' : 'bg-morandi-oat text-morandi-text'}">${getStudentNameBySeat(seat)} <span>${count}票</span></span>`;
-                    }).join('')
-                    : '<span class="text-xs text-morandi-muted">尚無有效票</span>';
-
-                const abstainBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-morandi-roseLight text-morandi-roseDark">棄權 ${st.abstain}票</span>`;
-                const warnBadge = abstainWarning
-                    ? `<div class="mt-2"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-morandi-rose text-white text-[11px] font-bold">⚠️ 棄權過多/建議指派</span></div>`
-                    : '';
-
-                // 預設建議值（若老師未手動填寫）
-                const suggestedWinner = sortedCandidates.length === 1 || (sortedCandidates.length > 1 && sortedCandidates[0][1] > sortedCandidates[1][1])
-                    ? getStudentNameBySeat(sortedCandidates[0][0])
-                    : (sortedCandidates.length > 1 ? '（同票待定）' : '');
-                const finalVal = Object.prototype.hasOwnProperty.call(finalWinners, pos.id)
-                    ? finalWinners[pos.id]
-                    : suggestedWinner;
-
                 return `
-                <tr class="hover:bg-white/60 transition-colors align-top">
-                    <td class="py-3.5 px-4 font-bold text-morandi-text">${pos.name}</td>
-                    <td class="py-3.5 px-4">${ratingHtml}</td>
-                    <td class="py-3.5 px-4">
-                        <div class="flex flex-wrap gap-1.5 items-center">
-                            ${candidatesBadges}
-                            ${abstainBadge}
+                <div class="bg-morandi-card rounded-3xl p-5 sm:p-6 border border-morandi-border shadow-card space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-morandi-border pb-3">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h4 class="text-lg font-bold text-morandi-text">${escapeHtml(pos.name)}</h4>
+                            <span class="px-2.5 py-0.5 rounded-xl bg-morandi-oat text-xs font-bold text-morandi-muted">有效票 ${st.validTotal} ｜ 棄權 ${st.abstain}</span>
+                            ${highAbstain ? '<span class="px-2.5 py-0.5 rounded-xl bg-morandi-roseLight text-morandi-roseDark text-xs font-bold border border-morandi-rose/50">⚠️ 棄權過多/建議指派</span>' : ''}
                         </div>
-                        <div class="text-[11px] text-morandi-muted mt-1.5">有效票：${st.validTotal} 票｜棄權：${st.abstain} 票</div>
-                        ${warnBadge}
-                    </td>
-                    <td class="py-3.5 px-4">
-                        <input type="text" value="${escapeHtml(finalVal)}" oninput="updateFinalWinner('${pos.id}', this.value)" placeholder="輸入最終當選人" class="w-full px-3 py-2 rounded-xl bg-white border border-morandi-border text-xs sm:text-sm font-bold text-morandi-text focus:outline-none focus:border-morandi-blue">
-                    </td>
-                </tr>`;
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <label class="text-xs font-bold text-morandi-muted shrink-0">最終確定：</label>
+                            <input type="text" value="${escapeHtml(finalVal)}" oninput="updateFinalWinner('${pos.id}', this.value)" placeholder="輸入最終當選人" class="flex-1 sm:w-44 px-3 py-1.5 rounded-xl bg-white border border-morandi-border text-sm font-bold text-morandi-text focus:outline-none focus:border-morandi-blue">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 得票排行 -->
+                        <div class="bg-white/80 rounded-2xl p-4 border border-morandi-border/70">
+                            <div class="text-xs font-bold text-morandi-muted mb-2">得票排行榜</div>
+                            ${rankingHtml}
+                        </div>
+                        <!-- 現任幹部回饋區 -->
+                        ${feedbackSectionHtml}
+                    </div>
+                </div>`;
             }).join('');
         }
 
         function updateFinalWinner(posId, value) {
             finalWinners[posId] = value;
-            saveFinalWinners();
+            saveFinalLocal();
         }
 
-        // ==========================================
-        // 8. 匯出 UTF-8 BOM CSV 與清空本機快取
-        // ==========================================
+        function copyFeedback(posId, btnEl) {
+            const text = feedbackTextMap[posId];
+            if (!text) return;
+
+            const onDone = () => {
+                showToast('已複製！', 'success');
+                if (btnEl) {
+                    const orig = btnEl.innerHTML;
+                    btnEl.innerHTML = '✅ 已複製！';
+                    setTimeout(() => { btnEl.innerHTML = orig; }, 1600);
+                }
+            };
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                onDone();
+            } catch (e) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(onDone).catch(() => showToast('複製失敗', 'error'));
+                } else {
+                    showToast('複製失敗', 'error');
+                }
+            }
+            document.body.removeChild(ta);
+        }
+
         function exportCSV() {
             const stats = computeStats();
             const rows = [
-                ['幹部職位', '現任幹部', '現任平均星等', '有效票數', '棄權票數', '得票明細', '匿名悄悄話', '老師最終確定名單']
+                ['幹部職位', '現任幹部', '現任平均星等', '評分人數', '有效票數', '棄權票數', '得票明細', '匿名悄悄話', '老師最終確定名單']
             ];
 
             POSITIONS.forEach(pos => {
@@ -1265,19 +1261,19 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
                     : '';
                 const detailText = Object.entries(st.counts)
                     .sort((a, b) => b[1] - a[1])
-                    .map(([seat, count]) => `${getStudentNameBySeat(seat)}(${count}票)`)
+                    .map(([name, count]) => `${name}(${count}票)`)
                     .join(' / ');
                 const commentText = st.comments.join('；');
 
                 const sorted = Object.entries(st.counts).sort((a, b) => b[1] - a[1]);
                 const suggested = sorted.length === 1 || (sorted.length > 1 && sorted[0][1] > sorted[1][1])
-                    ? getStudentNameBySeat(sorted[0][0])
+                    ? sorted[0][0]
                     : (sorted.length > 1 ? '同票待定' : '');
                 const finalText = Object.prototype.hasOwnProperty.call(finalWinners, pos.id)
                     ? finalWinners[pos.id]
                     : suggested;
 
-                rows.push([pos.name, currentText, avgStar, st.validTotal, st.abstain, detailText, commentText, finalText]);
+                rows.push([pos.name, currentText, avgStar, st.ratings.length, st.validTotal, st.abstain, detailText, commentText, finalText]);
             });
 
             const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
@@ -1294,7 +1290,7 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
         }
 
         function confirmClearLocal() {
-            showGenericConfirm('清空本機快取資料？', '這將清除目前瀏覽器中儲存的本機選票與最終名單快取（不會刪除 Google 試算表裡的雲端資料）。', () => {
+            showGenericConfirm('清除本機快取資料？', '這將清除目前瀏覽器中的本機選票與最終名單快取（不會影響 Google 試算表資料）。', () => {
                 ballots = [];
                 finalWinners = {};
                 localStorage.removeItem(STORAGE_KEY_BALLOTS);
@@ -1302,7 +1298,7 @@ localStorage.setItem(STORAGE_KEY_GAS, GAS_URL);
                 lastDataSource = '本機快取（已清空）';
                 renderTeacherDashboard();
                 populateVoterSelect();
-                showToast('已清空本機快取資料');
+                showToast('已清除本機快取', 'success');
             });
         }
     </script>
