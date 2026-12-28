@@ -231,7 +231,7 @@
         <section id="view-step-3" class="hidden max-w-3xl mx-auto space-y-5 animate-fade-in">
             <div class="bg-morandi-card rounded-2xl p-4 sm:p-5 border border-morandi-border flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <h2 class="text-lg font-bold text-morandi-text">第 3 步：票選新任幹部（18 項）</h2>
+                    <h2 class="text-lg font-bold text-morandi-text">第 3 步：票選新任幹部（17 項）</h2>
                     <p class="text-xs sm:text-sm text-morandi-muted mt-0.5">
                         <strong>規則提醒：不可投給自己</strong>，且每人最多只能<strong>棄權 1 項</strong>。卡片上方會顯示您先前給的星等與志願提示。
                     </p>
@@ -244,7 +244,7 @@
             <div id="step3-container" class="space-y-4"></div>
 
             <div class="bg-morandi-card rounded-3xl p-6 border border-morandi-border shadow-soft space-y-4">
-                <p id="submit-summary-hint" class="text-center text-sm text-morandi-muted font-medium">請確認 18 項職位皆已完成作答。</p>
+                <p id="submit-summary-hint" class="text-center text-sm text-morandi-muted font-medium">請確認 17 項職位皆已完成作答。</p>
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <button type="button" onclick="goToStep(2)" class="px-6 py-3.5 rounded-2xl bg-morandi-oat hover:bg-morandi-border text-morandi-text font-bold text-sm transition-colors">
                         ← 上一步：我的志願序
@@ -343,7 +343,7 @@
                 </div>
             </div>
 
-            <!-- 18 項職位開票結果（雙區塊對照＋目前幹部回饋） -->
+            <!-- 17 項職位開票結果（雙區塊對照＋目前幹部回饋） -->
             <div class="space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                     <h3 class="text-lg font-bold text-morandi-text">各職位開票結果、志願對照與目前幹部回饋</h3>
@@ -381,7 +381,7 @@
         <div class="bg-morandi-card rounded-3xl p-6 w-full max-w-sm border border-morandi-border shadow-xl space-y-4 animate-fade-in">
             <h3 class="text-lg font-bold text-morandi-text">確認送出選票？</h3>
             <p class="text-sm text-morandi-muted leading-relaxed">
-                您即將以 <strong id="confirm-voter-text" class="text-morandi-text"></strong> 的身分送出您的目前幹部評分、志願序與全部 18 項新任幹部選票。送出後無法自行修改，確定要送出嗎？
+                您即將以 <strong id="confirm-voter-text" class="text-morandi-text"></strong> 的身分送出您的目前幹部評分、志願序與全部 17 項新任幹部選票。送出後無法自行修改，確定要送出嗎？
             </p>
             <div class="flex gap-2.5 pt-1">
                 <button type="button" onclick="closeModal('modal-submit-confirm')" class="flex-1 py-3 rounded-2xl bg-morandi-oat text-morandi-text font-bold text-sm hover:bg-morandi-border transition-colors">再檢查一下</button>
@@ -449,7 +449,7 @@
         ];
 
         // ==========================================
-        // 3. 18 項幹部職位與詳細工作說明
+        // 3. 17 項幹部職位與詳細工作說明
         //    （16 項有目前幹部、2 項無目前幹部：currentSeat: null）
         // ==========================================
         const POSITIONS = [
@@ -562,8 +562,11 @@
             }
         }
 
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwOV4F2YGarOc8iYaE16faX-K9YSb9NBZgovkVi88M-xyzptAc8HLDzzC8C93ihRT71kA/exec';
+
         function getGasUrl() {
-            return (localStorage.getItem(STORAGE_KEY_GAS) || '').trim();
+            const saved = (localStorage.getItem(STORAGE_KEY_GAS) || '').trim();
+            return saved || DEFAULT_GAS_URL;
         }
 
         function loadLocalData() {
@@ -916,7 +919,7 @@
                     <button type="button" onclick="setRating('${pos.id}', ${star})" id="star-${pos.id}-${star}" class="star-btn text-3xl ${star <= rating ? 'text-amber-400' : 'text-gray-300'} focus:outline-none" aria-label="${star} 星">★</button>
                 `).join('');
 
-                // 直接呈現「他做了什麼？」文字清單
+                // 直接呈現「他做了什麼？」文字清單（維持排除班長第一項「品行優良」）
                 const dutyItemsHtml = getDutyOptionsForAction(pos).map(opt =>
                     `<li class="text-sm text-morandi-text leading-relaxed">${escapeHtml(opt)}</li>`
                 ).join('');
@@ -1106,7 +1109,7 @@
                         ${hasCurrent && !currentIsSelf ? `
                         <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border-2 border-morandi-border cursor-pointer hover:border-morandi-blue/60 transition-colors">
                             <input type="radio" name="vote-${pos.id}" value="incumbent" ${vote.mode === 'incumbent' ? 'checked' : ''} onchange="selectVoteMode('${pos.id}', 'incumbent')" class="w-4 h-4 accent-morandi-blue shrink-0">
-                            <span class="text-sm sm:text-base font-medium text-morandi-text">目前幹部續任（<strong>${pos.currentSeat} ${escapeHtml(pos.currentName)}</strong>）</span>
+                            <span class="text-sm sm:text-base font-medium text-morandi-text">續任／連任目前幹部（<strong>${pos.currentSeat} ${escapeHtml(pos.currentName)}</strong>）</span>
                         </label>
                         ` : (currentIsSelf ? `
                         <div class="px-3.5 py-2.5 rounded-2xl bg-morandi-oat/60 text-xs font-bold text-morandi-muted border border-morandi-border">
@@ -1117,7 +1120,7 @@
                         <div class="p-3.5 rounded-2xl bg-white border-2 border-morandi-border hover:border-morandi-blue/60 transition-colors space-y-2.5">
                             <label class="flex items-center gap-3 cursor-pointer">
                                 <input type="radio" name="vote-${pos.id}" value="other" ${vote.mode === 'other' ? 'checked' : ''} onchange="selectVoteMode('${pos.id}', 'other')" class="w-4 h-4 accent-morandi-blue shrink-0">
-                                <span class="text-sm sm:text-base font-medium text-morandi-text">推薦其他同學</span>
+                                <span class="text-sm sm:text-base font-medium text-morandi-text">推薦其他同學（已自動排除您本人）</span>
                             </label>
                             <select id="select-other-${pos.id}" onchange="selectOtherStudent('${pos.id}', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-morandi-bg border border-morandi-border text-sm text-morandi-text focus:outline-none focus:border-morandi-blue">
                                 <option value="">-- 請選擇推薦同學 --</option>
@@ -1226,7 +1229,7 @@
             const hint = document.getElementById('submit-summary-hint');
             if (hint) {
                 if (done === POSITIONS.length) {
-                    hint.textContent = '已完成全部 18 項職位作答，可以送出選票囉！';
+                    hint.textContent = '已完成全部 17 項職位作答，可以送出選票囉！';
                     hint.className = 'text-center text-sm text-morandi-sage font-bold';
                 } else {
                     hint.textContent = `尚有 ${POSITIONS.length - done} 項職位尚未完成作答。`;
@@ -1701,13 +1704,6 @@
                 showToast('已清除本機快取', 'success');
             });
         }
-
-const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwOV4F2YGarOc8iYaE16faX-K9YSb9NBZgovkVi88M-xyzptAc8HLDzzC8C93ihRT71kA/exec';
-
-function getGasUrl() {
-    const saved = (localStorage.getItem(STORAGE_KEY_GAS) || '').trim();
-    return saved || DEFAULT_GAS_URL;
-}
     </script>
 </body>
 </html>
